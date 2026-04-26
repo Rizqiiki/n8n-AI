@@ -1,0 +1,436 @@
+{
+  "name": "Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        288
+      ],
+      "id": "4223c81a-380c-41cc-b914-f8ec6b3c20d7",
+      "name": "Menunggu dan mengambil Email baru",
+      "credentials": {
+        "imap": {
+          "id": "eu8FwYU35WWD2pT4",
+          "name": "IMAP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.from }}",
+                    "rightValue": "muha23313si@student.nurulfikri.ac.id",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e2e041d4-e9d2-49cf-92b4-f7866b1d1441"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Samsung"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "9d2c7a44-97f8-473b-89fb-d8968e2a8f8c",
+                    "leftValue": "={{ $json.from }}",
+                    "rightValue": "ungsky0@gmail.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Shopee"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "92ffa2e3-60cd-4da6-a4a9-c4437e68103e",
+                    "leftValue": "={{ $json.from }}",
+                    "rightValue": "babsszee@gmail.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Kopken"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        272
+      ],
+      "id": "1d98a8f7-1bf8-452e-a3a4-e67c275bb59b",
+      "name": "Switch",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7952e68b-af25-4c47-925a-99ca6bf2818d",
+              "name": "Tanggal",
+              "value": "={{ $json.date }}",
+              "type": "string"
+            },
+            {
+              "id": "11a2bac8-89bb-4dd8-a4f5-8601f739ec92",
+              "name": "Jumlah",
+              "value": "={{ $json.textPlain.match(/Total.*?Rp\\s*([ \\d\\.]+)/s)?.[1].replace(/\\./g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "fbc824d7-b837-428b-b700-702a96b439a6",
+              "name": "Nominal",
+              "value": "Shopee",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        288
+      ],
+      "id": "a78434db-a8f2-4ab5-a903-caadcb6f4d47",
+      "name": "Shopee"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6ce0f9fd-0029-4133-a3b4-cf7fd3dc6d84",
+              "name": "Tanggal",
+              "value": "={{ $json.date }}",
+              "type": "string"
+            },
+            {
+              "id": "367bfe72-3b28-46d0-9483-10e53b0b3120",
+              "name": "Jumlah",
+              "value": "={{ $json.textPlain.match(/Harga\\s*Rp([\\d\\.]+)/)?.[\n1].replace(/\\./g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "d3f24739-66c4-4592-969d-2b03c83201aa",
+              "name": "Nominal",
+              "value": "Kopken",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        464
+      ],
+      "id": "ea8a63fe-0244-4647-963a-f38330c3c0b6",
+      "name": "Kopken"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        768,
+        272
+      ],
+      "id": "c5e77934-462c-4300-9660-116cccf8a8a3",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ac6e6f7d-4b7c-4827-9498-80eeaaf8856b",
+              "name": "Tanggal",
+              "value": "={{ $json.date }}",
+              "type": "string"
+            },
+            {
+              "id": "2b68f391-dffc-42a4-82f1-e372f91f9b25",
+              "name": "=Jumlah",
+              "value": "={{ $json.textPlain.match(/Total.*?Rp\\s*([\\d\\.,]+)/i)?.[1].replace(/[\\.,\\s]/g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "3b535c54-838b-41d8-8143-f4dcd98b8081",
+              "name": "Nominal",
+              "value": "Samsung",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        144
+      ],
+      "id": "6085e3fc-76af-4f38-a750-a9d61b6f6929",
+      "name": "Samsung"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1yErgLP4c-6UmklOyq1Wo67fdO6gyEkPKHXaPIa8frwQ",
+          "mode": "list",
+          "cachedResultName": "Catatan Keuangan Email",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yErgLP4c-6UmklOyq1Wo67fdO6gyEkPKHXaPIa8frwQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yErgLP4c-6UmklOyq1Wo67fdO6gyEkPKHXaPIa8frwQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Tanggal ",
+              "displayName": "Tanggal ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Jumlah ",
+              "displayName": "Jumlah ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Produk",
+              "displayName": "Produk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        944,
+        288
+      ],
+      "id": "66093f32-940f-4821-bd05-75d9233c05d5",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EtZXrpFJgtII4oyK",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Menunggu dan mengambil Email baru": [
+      {
+        "json": {
+          "textHtml": "<!DOCTYPE html><html lang=\"en\"><head><meta name=\"format-detection\" content=\"email=no\"/><meta name=\"format-detection\" content=\"date=no\"/><style nonce=\"R9-Ut8rlxg28OUzf1SS10A\">.awl a {color: #FFFFFF; text-decoration: none;} .abml a {color: #000000; font-family: Roboto-Medium,Helvetica,Arial,sans-serif; font-weight: bold; text-decoration: none;} .adgl a {color: rgba(0, 0, 0, 0.87); text-decoration: none;} .afal a {color: #b0b0b0; text-decoration: none;} @media screen and (min-width: 600px) {.v2sp {padding: 6px 30px 0px;} .v2rsp {padding: 0px 10px;}} @media screen and (min-width: 600px) {.mdv2rw {padding: 40px 40px;}} </style><link href=\"//fonts.googleapis.com/css?family=Google+Sans\" rel=\"stylesheet\" type=\"text/css\" nonce=\"R9-Ut8rlxg28OUzf1SS10A\"/></head><body style=\"margin: 0; padding: 0;\" bgcolor=\"#FFFFFF\"><table width=\"100%\" height=\"100%\" style=\"min-width: 348px;\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" lang=\"en\"><tr height=\"32\" style=\"height: 32px;\"><td></td></tr><tr align=\"center\"><td><div itemscope itemtype=\"//schema.org/EmailMessage\"><div itemprop=\"action\" itemscope itemtype=\"//schema.org/ViewAction\"><link itemprop=\"url\" href=\"https://accounts.google.com/AccountChooser?Email=mrizki1291@gmail.com&amp;continue=https://myaccount.google.com/alert/nt/1777138164222?rfn%3D20%26rfnc%3D1%26eid%3D-6110859165398606333%26et%3D0\"/><meta itemprop=\"name\" content=\"Tinjau Aktivitas\"/></div></div><table border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"padding-bottom: 20px; max-width: 516px; min-width: 220px;\"><tr><td width=\"8\" style=\"width: 8px;\"></td><td><div style=\"border-style: solid; border-width: thin; border-color:#dadce0; border-radius: 8px; padding: 40px 20px;\" align=\"center\" class=\"mdv2rw\"><img src=\"https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_74x24dp.png\" width=\"74\" height=\"24\" aria-hidden=\"true\" style=\"margin-bottom: 16px;\" alt=\"Google\"><div style=\"font-family: &#39;Google Sans&#39;,Roboto,RobotoDraft,Helvetica,Arial,sans-serif;border-bottom: thin solid #dadce0; color: rgba(0,0,0,0.87); line-height: 32px; padding-bottom: 24px;text-align: center; word-break: break-word;\"><div style=\"font-size: 24px;\">Sandi aplikasi dibuat untuk login ke akun Anda </div><table align=\"center\" style=\"margin-top:8px;\"><tr style=\"line-height: normal;\"><td align=\"right\" style=\"padding-right:8px;\"><img width=\"20\" height=\"20\" style=\"width: 20px; height: 20px; vertical-align: sub; border-radius: 50%;;\" src=\"https://lh3.googleusercontent.com/a/ACg8ocLFxjE9Wa_83hp9YXIamGoyQ-79etTsIibqe31Pc4kTCuPdyDum=s96-c\" alt=\"\"></td><td><a style=\"font-family: &#39;Google Sans&#39;,Roboto,RobotoDraft,Helvetica,Arial,sans-serif;color: rgba(0,0,0,0.87); font-size: 14px; line-height: 20px;\">mrizki1291@gmail.com</a></td></tr></table> </div><div style=\"font-family: Roboto-Regular,Helvetica,Arial,sans-serif; font-size: 14px; color: rgba(0,0,0,0.87); line-height: 20px;padding-top: 20px; text-align: left;\">Jika bukan Anda yang membuat sandi ini untuk n8n-Apps, mungkin akun Anda digunakan orang lain. Periksa dan amankan akun Anda sekarang.<div style=\"padding-top: 32px; text-align: center;\"><a href=\"https://accounts.google.com/AccountChooser?Email=mrizki1291@gmail.com&amp;continue=https://myaccount.google.com/alert/nt/1777138164222?rfn%3D20%26rfnc%3D1%26eid%3D-6110859165398606333%26et%3D0\" target=\"_blank\" link-id=\"main-button-link\" style=\"font-family: &#39;Google Sans Flex&#39;,&#39;Google Sans Text&#39;,&#39;Google Sans&#39;,&#39;Noto Sans&#39;,Arial,Helvetica,sans-serif; line-height: 16px; color: #ffffff; font-weight: 500; text-decoration: none; font-size: 14px;display:inline-block;padding: 12px 24px;background-color: #0b57d0; border-radius: 9999px; min-width: 64px;\">Periksa aktivitas</a></div></div><div style=\"padding-top: 20px; font-size: 12px; line-height: 16px; color: #5f6368; letter-spacing: 0.3px; text-align: center\">Anda juga dapat melihat aktivitas keamanan di<br><a href=\"https://myaccount.google.com/notifications\" style=\"text-decoration: none; color: #4285F4;\" target=\"_blank\">https://myaccount.google.com/notifications</a></div></div><div style=\"text-align: left;\"><div style=\"font-family: Roboto-Regular,Helvetica,Arial,sans-serif;color: rgba(0,0,0,0.54); font-size: 11px; line-height: 18px; padding-top: 12px; text-align: center;\"><div>Anda menerima email ini sebagai pemberitahuan tentang perubahan penting pada layanan dan Akun Google Anda.</div><div style=\"direction: ltr;\">&copy; 2026 Google LLC, <a class=\"afal\" style=\"font-family: Roboto-Regular,Helvetica,Arial,sans-serif;color: rgba(0,0,0,0.54); font-size: 11px; line-height: 18px; padding-top: 12px; text-align: center;\">1600 Amphitheatre Parkway, Mountain View, CA 94043, USA</a></div></div></div></td><td width=\"8\" style=\"width: 8px;\"></td></tr></table></td></tr><tr height=\"32\" style=\"height: 32px;\"><td></td></tr></table></body></html>",
+          "textPlain": "[image: Google]\r\nSandi aplikasi dibuat untuk login ke akun Anda\r\n\r\n\r\nmrizki1291@gmail.com\r\nJika bukan Anda yang membuat sandi ini untuk n8n-Apps, mungkin akun Anda\r\ndigunakan orang lain. Periksa dan amankan akun Anda sekarang.\r\nPeriksa aktivitas\r\n<https://accounts.google.com/AccountChooser?Email=mrizki1291@gmail.com&continue=https://myaccount.google.com/alert/nt/1777138164222?rfn%3D20%26rfnc%3D1%26eid%3D-6110859165398606333%26et%3D0>\r\nAnda juga dapat melihat aktivitas keamanan di\r\nhttps://myaccount.google.com/notifications\r\nAnda menerima email ini sebagai pemberitahuan tentang perubahan penting\r\npada layanan dan Akun Google Anda.\r\n© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA\r\n",
+          "metadata": {
+            "delivered-to": "mrizki1291@gmail.com",
+            "received": "by 2002:a05:6a10:c78d:b0:6cc:59e:321c with SMTP id g13csp5197330pxy; Sat, 25 Apr 2026 10:29:25 -0700 (PDT)",
+            "x-received": "by 2002:a05:690e:b44:b0:654:5a37:dec5 with SMTP id 956f58d0204a3-6545a37e846mr13099504d50.9.1777138165101; Sat, 25 Apr 2026 10:29:25 -0700 (PDT)",
+            "arc-seal": "i=1; a=rsa-sha256; t=1777138165; cv=none; d=google.com; s=arc-20240605; b=T/7gSvJ6UaKMs/ung6S22WL2VImPL23B+AT31+6MHIm76/b5U/Xu/SSaoRoUMTtYrD XHq4ILbx27Qa13j6XOxGgEs2GhnbBs4kl6y02QJTdnaYVBMF2BqmWlBvYaMJBaJA8n/e 8ATSDP06N2IlkcUsQcwMg3U8X9RqAb20W59aZMbmgIX3FVDMj2TTgqMma6qT1UKljB+B /36oXt4UAWR89CEg5k1P08AwB4k1HpFGbzKfkpw4FmGQ11WvBi5UJnrK3HTLu7dyZOf2 UxrTM72jEQU0vCsQt+1uNcry9euF289mXkAR566SB+buiQlvtjDi1w5IaDJLoJFHQ61H F73g==",
+            "arc-message-signature": "i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605; h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version :dkim-signature; bh=GPMv4CC6YxIe0Ocp5UA9UkCo9pSoHJo/GENiVkokzC0=; fh=KcH/bwjK8nG0LBOVPHX3QpyiCkVc6RbnbdlnWOuPwaU=; b=VlYqbQ60n7ja23Ryt9xlTUs1GADRz49bKUW/fGE6JwJFTHagYn8wemxfoIVBU0jFbX 2PJ49QynDiNy4MF8VzaEMKKSE9ujHl6caFhn9uchF2zGU/FaRkRCaJsTc+oitNSR8Hlf XljQ/v8zBUHiGC7+GHEwwrRDZe1e0Ptzj2a6H9z6Cphtmw8Tjyt4/jkjpkKF/QedAaxJ MPw+iG0PVBSkUgb4iYBJoKCY7iqXMpB+MQe73u7zd/DvsURN23Tr8TcVCD7uP9WRzNO6 yWzI2qaeQc0koMOuKZU2Y+GmXHtEdtTpHhFCioqOSunpPRt06gEYKc3BhX8feOxdJ+h9 B6oA==; dara=google.com",
+            "arc-authentication-results": "i=1; mx.google.com; dkim=pass header.i=@accounts.google.com header.s=20251104 header.b=GHndBmPQ; spf=pass (google.com: domain of 39pnsaqgtcvegh-kxiertvvhngml.zhhzex.vhffkbsdbuv2uzftbe.vhf@gaia.bounces.google.com designates 209.85.220.73 as permitted sender) smtp.mailfrom=39PnsaQgTCvEgh-kXierTVVhngml.ZhhZeX.Vhffkbsdbuv2uZfTbe.Vhf@gaia.bounces.google.com; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=accounts.google.com; dara=pass header.i=@gmail.com",
+            "return-path": "<39PnsaQgTCvEgh-kXierTVVhngml.ZhhZeX.Vhffkbsdbuv2uZfTbe.Vhf@gaia.bounces.google.com>",
+            "received-spf": "pass (google.com: domain of 39pnsaqgtcvegh-kxiertvvhngml.zhhzex.vhffkbsdbuv2uzftbe.vhf@gaia.bounces.google.com designates 209.85.220.73 as permitted sender) client-ip=209.85.220.73;",
+            "authentication-results": "mx.google.com; dkim=pass header.i=@accounts.google.com header.s=20251104 header.b=GHndBmPQ; spf=pass (google.com: domain of 39pnsaqgtcvegh-kxiertvvhngml.zhhzex.vhffkbsdbuv2uzftbe.vhf@gaia.bounces.google.com designates 209.85.220.73 as permitted sender) smtp.mailfrom=39PnsaQgTCvEgh-kXierTVVhngml.ZhhZeX.Vhffkbsdbuv2uZfTbe.Vhf@gaia.bounces.google.com; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=accounts.google.com; dara=pass header.i=@gmail.com",
+            "dkim-signature": "v=1; a=rsa-sha256; c=relaxed/relaxed; d=accounts.google.com; s=20251104; t=1777138164; x=1777742964; dara=google.com; h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version:from :to:cc:subject:date:message-id:reply-to; bh=GPMv4CC6YxIe0Ocp5UA9UkCo9pSoHJo/GENiVkokzC0=; b=GHndBmPQ+DEu3hllSmB+VT1NIHANu4gaEjdOqqEp70BOkYAhTRKjTMaeLNj0Yq4A9G D/3kI9JNxF8Dl+qHckO9ck3ITRsJ8IVRuo9LGpfU9j5wEltQ94xGAd2WMgkCyEHQUbo0 xKnuvhE6/L2Y6ePKXouJRh1bc3Cwe5LHumBkhVeoNxM5S54Ja16h4/j77dFA5Mf2hEqn pBvFpxyG676wLoQvD3C/Zj+8cRseLTQo90Tv/PEbfmr3R8FuVUsIQYu8OWeEK76ter3u OfiNe+7kolSX5xqoyJz0xN4ySLkTR2YX/QcJth8gNrjvs13QJVQHCPrSZoN7sHk1V3Ja puBA==",
+            "x-google-dkim-signature": "v=1; a=rsa-sha256; c=relaxed/relaxed; d=1e100.net; s=20251104; t=1777138164; x=1777742964; h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to; bh=GPMv4CC6YxIe0Ocp5UA9UkCo9pSoHJo/GENiVkokzC0=; b=rYFOyQLJeRtLC+yegsQY/XvtEJEOA/c8dXmBvkTTumYazfg52ek3RGd2K7ALsugTUv +mSikE+OQnay4xpnvZSDXNOZKIM/3nEtHVYndb1sXQErM/8bhVAYK6pu7Xgnfynjro1E L3i4LC8uJXSO6l8HhTG8X6v3DQ5xFB9jQnSKg0/+QxGk9o4FcwSBwEnb/jdZz0/2ZP6Q 8yholK6faNHDKSTvOYYrp3GaM6iQ6RjslhcAFDIYXmpPzU+5iuxwehYxzdwUiPgxZ2eB /E2pIKTr/8a3bYHFE2tT2fGzCROsltUktRfWL50CViFaNLDYhFpSV0M8dlEi8zsxrtwU 6HYA==",
+            "x-gm-message-state": "AOJu0YyG8GtV8hVWbBffNLZZyb8ZZOYFBfNq1n9v8EdKmElboptVUFei 7JzU/ggijEH/2CtWlyZQJoEGHdeUWkSisESUohlZS8OdC04Pchehb1Hjy5yxPAj/V+dU0+U2p1a FU8BV1GpZQ3lFsz32SbqvSfz9XZKIAatpmcQfsSA=",
+            "mime-version": "1.0",
+            "x-account-notification-type": "20",
+            "feedback-id": "20:account-notifier",
+            "gmsai": "true",
+            "x-google-notification-metadata": "CgISAA",
+            "x-notifications": "4c43772bb2b60000",
+            "x-notifications-bounce-info": "AZ3VuTjjd9CmMLJTXFQ7mygv0Fl9m-iWb0QMwt5myct4RjBVhKCq2KX-hkUj6qgqW-76VlpRlXIYYniEufGfHNhPmApEPWv_5QHK1-54MwtS6HsUv_mnyU1cNZKDLnFf1uRllqyy2ZpW2FsU2N8cWKN3rVuvfgzL9_iobILToAyh0R1IO9YPluodjKy03eU6GOqUtca8RKr2mPZ2QieTrZ7RrZQPPmHUtjBoTz3BNjAwNjA0MDQxNTM1NTk2OTMzMg",
+            "message-id": "<R62abHKbQB0hn1Jen4AsLQ@notifications.google.com>",
+            "content-type": "multipart/alternative; boundary=\"000000000000063af606504c3911\""
+          },
+          "attributes": {
+            "uid": 8798
+          },
+          "date": "Sat, 25 Apr 2026 17:29:24 GMT",
+          "subject": "Notifikasi keamanan",
+          "from": "Google <no-reply@accounts.google.com>",
+          "to": "mrizki1291@gmail.com"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Menunggu dan mengambil Email baru": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Samsung",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Shopee",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Kopken",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shopee": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Kopken": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Samsung": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f42c13e2-a683-4ab5-bcf1-aa2bed391fd5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9b364ef72daf2031ee3c6524d892f11b2ad5c52ceaa1acf9f84e7e6c4ac8b4c5"
+  },
+  "id": "4zHfCP2RZ1CksjJ9",
+  "tags": []
+}
